@@ -166,10 +166,14 @@ Location: The game install location. This must include the trailing \, e.g. C:\I
 Launch Command: The command used to launch the game. For non-EGS setups this will just be the Executable and Location fields combined, however for EGS it will either be the EGS URI for the game, or if using an alternative to the EGS Launcher the appropriate command will need to be added here.
 
 > Author's Note: For the CNE client, your account details will be in this field, so do not share unredacted screenshots of it.
+
+Platform: The game platform you are playing on. Used primarily so that that Offsets can be checked whilst the game is not running (see the Offsets section below).
 	
-Hide launcher: Selecting this option will hide the window created by invoking the Launch Command. Use this only for 3rd party EGS launchers that might otherwise pop up a command window. Using it with the game directly will cause it to fail to start.
-	
-EGS & Copy from IC: Described in the introduction to this group.
+Hide launcher: Selecting these options will hide the window created by invoking the Launch Command. Use this only for 3rd party EGS launchers that might otherwise pop up a command window. Using it with the game directly will cause it to fail to start.
+- Manual start: Applies when launching the game via the game icon in Briv Master home
+- Whilst farming: Applies when Briv Master launches the game whilst running the gem Farm
+
+> Author's Note: These are separate as having the launcher pop up on manual launch might provide useful insight on things like login issues, and does not provide feedback if the launcher portion of start-up is taking a long time.
 
 ### Window Options  
 These options control the appearance of the farm script window.
@@ -285,6 +289,10 @@ The Briv jump value for each formation. The formations are described in more det
 1. Q will be Briv's standard jump (e.g. 9 for, well, 9J, 12 for 12/11J)
 2. E will be 0 for non-feat swap, or the lower jump for feat swap (e.g. 11 for 12/11J)
 3. M will reflect the jump Briv will have in the Modron formation
+
+Adventure and Patron: The ID of the adventure (strictly the objective ID) and patron to be used for farming. Checked on start-up to flag if the wrong adventure or patron has been selected. As ID codes, these are not intended to be entered manually. Double-click the control to update from the game.
+
+> Author's Note: As with any setting, these values can be edited directly in the IC_BrivMaster_Settings.json should the need arise.
 	
 ### Stacking Zones  
 Offline: Offline stacking or blank restarts will be performed on or after this zone during normal operation. If offline stacking, set this based on the stacks needed.
@@ -353,22 +361,18 @@ Max sequential keys: The maximum number of levelling commands that will be send 
 Modifier key for x10/25: Modifier key levelling allows for champions to be levelled to amounts that are not multiples of 100, but applying either CTRL or SHIFT. These options set the modifer to use and the level up amount that it is bound to. This must match the the in-game key bindings; the Game Settings options can help maintain that. It is recommended to use the default of CTRL for x25.
 	
 > Author's Note: Only one value can be used at once (i.e. you can have x100 and x25, or x100 and x10, not x100, x25 and x10. This is as currently there is no particular need for it the capability to do so.
-	
-Briv Level Boost: When online stacking this option will dynamically level Briv based on the stacking zone; the intent of this feature is to allow Briv to be set to level 200 (the first multiple of 100 after he gets his farming-relevant Metalborn upgrade) to minimise the amount of levelling performed, but to also allow him to survive when stacking on higher zones.
-	
-Safety Factor: When using Briv Level Boost, this is how many more times expected incoming damage from a full zone of 100 enemies he should have in health. This value depends on how long stacking takes, as mobs will gain more enrage stacks the longer it takes. For a faster stack (up to 5s) the default of 8 is appropriate. Slower stacks may require more to be reliable.
-	
+
+Suppress Front Column: If selected champions other than Briv will not be levelled if in the front row of the M formation at the start of the run. This is useful to ensure any attacks made against the formation whilst the Casino runs are directed at Briv, and thus grant Steelbones stacks. Do not use if the other champion in the front row is needed for some reason. The champion will be levelled opportunistically when the formation is under attack so that they are not placed.
+
+Ghost Level: During the Casino, level champions that are not part of the formation so long as they will not be placed, either due to all slots being full or the formation being under attack by melee monsters. This option makes it more likely all speed effects will be ready for the first normal zone. Only applied when Thellora in is in the M formation, and should normally be enabled.
+
 Dynamic Diana: Diana can give excess chests after the daily reset. This option will raise her level to 200 for Electrum Chest Scavenger from 3 minutes before the daily reset to 30 minutes after. Her level in the main options should be left at 100.
 	
 > Author's Note: This is attempting to profit from a bug, but perhaps if enough people do so it might get fixed...
-	
+
 Recovery Levelling: With this option selected, if Briv does not have enough stacks to jump but the minimum stack zone has yet to be reached, champions will be levelled to their last update when they first reach a boss zone. This can aid killing armoured bosses, but will raise the minimum zone required to gain online stacks.
 
 > Author's Note: This was a feature carried over from BrivGemFarmLevelUp, and previously always on, but since it's often undesiable it has been made an option. It will be considered for future removal. Generally if you can clear the armoured bosses prior to the minimum stack zone with standard levels this only hurts you.
-
-Suppress Front Row: If selected champions other than Briv will not be levelled if in the front row of the M formation at the start of the run. This is useful to ensure any attacks made against the formation whilst the Casino runs are directed at Briv, and thus grant Steelbones stacks. Do not use if the other champion in the front row is needed for some reason. The champion will be levelled opportunistically when the formation is under attack so that they are not placed.
-
-Ghost Level: During the Casino, level champions that are not part of the formation so long as they will not be placed, either due to all slots being full or the formation being under attack by melee monsters. This option makes it more likely all speed effects will be ready for the first normal zone. Only applied when Thellora in is in the M formation, and should normally be enabled.
 	
 ### Level Manager  
 This section allows the levelling of champions to be configured. The formations should already be set up in game before reviewing it.

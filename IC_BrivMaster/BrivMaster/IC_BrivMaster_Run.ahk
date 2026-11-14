@@ -127,7 +127,7 @@ class IC_BrivMaster_GemFarm_Class
 				this.RouteMaster.ToggleAutoProgress(g_Heroes[139].inM ? 1 : 0) ;Set initial autoprogess ASAP
 				this.offRamp:=false ;TODO: There's a lot of resetting that could probably be wrapped together. Or possibly this whole block carved out
 				this.failedConversionMode:=false
-                this.levelManager.Reset()
+				this.levelManager.Reset()
                 this.RouteMaster.Reset()
 				this.EllywickCasino.Reset()
 				this.IBM_FirstZone(this.currentZone)
@@ -244,8 +244,9 @@ class IC_BrivMaster_GemFarm_Class
 					this.EllywickCasino.UnlockHeroes()
 				this.levelManager.LevelFormation("Q","min",500) ;Apply min so BBEG->Dyna swap, Tatyana->Hew swap etc happens. Trying 500ms to allow for Hew modifier key levelling to happen
 			}
-			else ;No Thellora, so Casino in z1
+			else ;No Thellora in M, so Casino in z1
 			{
+				this.RouteMaster.ToggleAutoProgress(0,false,true) ;Force stop
 				this.EllywickCasino.lockedFrontColumnChamps:=this.levelManager.SetupFirstZoneFrontRow()
 				this.levelManager.LevelFormation("M","z1",,true,,true)
 				g_SharedData.UpdateOutbound("LoopString","Ellywick's Casino")
@@ -409,10 +410,10 @@ class IC_BrivMaster_GemFarm_Class
 	{
 		targetTime:=baseTime+this.CounterFrequency*offsetMilliseconds
 		DllCall("QueryPerformanceCounter", "Int64*", currentTime)
-		while (currentTime < targetTime)
+		while (currentTime<targetTime)
 		{
 			targetTick:=(targetTime - currentTime)//this.CounterFrequency
-			if (targetTick <= 5) ;With <5ms to go make individual 1ms calls
+			if (targetTick<=5) ;With <5ms to go make individual 1ms calls
 				tick:=1
 			else
 				tick:=Min(15,targetTick) ;Make calls of no more than 15ms to ensure timers run etc
@@ -427,11 +428,44 @@ class IC_BrivMaster_GemFarm_Class
 		;Check for active adventure
 		if(this.GameMaster.CurrentAdventure=="" OR this.GameMaster.CurrentAdventure<=0)
 		{
-			errorMsg:="Unable to read adventure data."
-			errorMsg.="`nPlease load into a valid adventure. Current adventure shows as: " . (CurrentObjID ? CurrentObjID : "-- Error --`n")
+			errorMsg:="Unable to read adventure data"
+			errorMsg.="`nPlease load into a valid adventure. Current adventure shows as: " . (this.GameMaster.CurrentAdventure ? this.GameMaster.CurrentAdventure : "-- Error --`n")
 			errorMsg.=this.PreFlightCheck_GenericMessage()
 			this.PreFlightErrorMessage("Adventure",errorMsg)
 			return false
+		}
+		else ;If the adventure is valid but not as expected allow the user to proceed if they wish. Patron is part of this as it's selected together with the adventure on the map screen
+		{
+			wrongAdventure:=this.GameMaster.CurrentAdventure!=g_IBM_Settings["IBM_Route_Adventure"]
+			wrongPatron:=g_ServerCall.activePatronID!=g_IBM_Settings["IBM_Route_Patron"]
+			if(wrongAdventure and wrongPatron)
+			{
+				errorMsg:="Unexpected adventure and patron selected"
+				errorMsg.="`nCurrent Adventure: " . this.GameMaster.CurrentAdventure . " but expected: " . g_IBM_Settings["IBM_Route_Adventure"]
+				errorMsg.="`nCurrent Patron: " . g_ServerCall.activePatronID . " but expected: " . g_IBM_Settings["IBM_Route_Patron"]
+				errorMsg.="`nProceed anyway?"
+				this.PreFlightErrorMessage("Adventure and Patron",errorMsg,32+4) ;32 is Question, 4 is Yes/No
+				IfMsgBox, No
+					return false
+			}
+			else if (wrongAdventure)
+			{
+				errorMsg:="Unexpected adventure selected"
+				errorMsg.="`nCurrent Adventure: " . this.GameMaster.CurrentAdventure . " but expected: " . g_IBM_Settings["IBM_Route_Adventure"]
+				errorMsg.="`nProceed anyway?"
+				this.PreFlightErrorMessage("Adventure",errorMsg,32+4) ;32 is Question, 4 is Yes/No
+				IfMsgBox, No
+					return false
+			}
+			else if (wrongPatron)
+			{
+				errorMsg:="Unexpected patron selected"
+				errorMsg.="`nCurrent Patron: " . g_ServerCall.activePatronID . " but expected: " . g_IBM_Settings["IBM_Route_Patron"]
+				errorMsg.="`nProceed anyway?"
+				this.PreFlightErrorMessage("Patron",errorMsg,32+4) ;32 is Question, 4 is Yes/No
+				IfMsgBox, No
+					return false
+			}		
 		}
 		;Check Briv is saved in the expected formations
 		brivInM:=g_Heroes[58].inM
@@ -487,7 +521,7 @@ class IC_BrivMaster_GemFarm_Class
 			errorMsg.="W	Expected: 0	Saved: " . familiarCountW . "`n"
 			errorMsg.="E	Expected: 3	Saved: " . familiarCountE . " (Feat Swap)`n"
 			errorMsg.="Do you wish to continue?"
-			this.PreFlightErrorMessage("Familiars",errorMsg,32+4) ;32 is Question, 1 is Yes/No
+			this.PreFlightErrorMessage("Familiars",errorMsg,32+4) ;32 is Question, 4 is Yes/No
             IfMsgBox, No
 				return false
 		}

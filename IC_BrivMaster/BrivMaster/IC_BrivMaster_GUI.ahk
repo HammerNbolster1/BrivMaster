@@ -56,9 +56,9 @@
 		Gui, IBM_Home:Add, Picture, x+%buttonSpacing% h-1 w%buttonWidth% gIBM_MainButtons_Save vIBM_MainButtons_Save, %A_LineFile%\..\..\Resources\Save.png
 		Gui, IBM_Home:Add, Picture, x+%buttonSpacing% h-1 w%buttonWidth% gIBM_MainButtons_Reset vIBM_MainButtons_Reset, %A_LineFile%\..\..\Resources\Reset.png
 		this.AddToolTip("IBM_MainButtons_Start", "Start Gem Farm")
-        this.AddToolTip("IBM_MainButtons_Stop", "Stop Gem Farm")
-        this.AddToolTip("IBM_MainButtons_Connect", "Reconnect to Gem Farm script")
-        this.AddToolTip("IBM_MainButtons_Save", "Save Briv Master settings from all tabs")
+		this.AddToolTip("IBM_MainButtons_Stop", "Stop Gem Farm")
+		this.AddToolTip("IBM_MainButtons_Connect", "Reconnect to Gem Farm script")
+		this.AddToolTip("IBM_MainButtons_Save", "Save Briv Master settings from all tabs")
 		this.AddToolTip("IBM_MainButtons_Reset", "Reset stats")
 		;Tab control
 		g_TabControlStartHeight:=buttonWidth+7
@@ -752,9 +752,6 @@
 		Gui, IBM_Home:Add, Edit, +%editTextColour% w30 x+3 Number Limit4 vIBM_OffLine_Sleep_Time gIBM_Generic_Setting_Int
 		Gui, IBM_Home:Add, Text, x+3 h18 0x200, ms
 		this.AddToolTip("IBM_OffLine_Sleep_Time", "The time to wait between the game closing and launching a new copy. This should only be increased from 0 if the lack of delay causes platform issues")
-		Gui, IBM_Home:Add, Text, x+15 h18 0x200, Timeout factor:
-		Gui, IBM_Home:Add, Edit, +%editTextColour% w20 x+3 Number Limit2 vIBM_OffLine_Timeout gIBM_Generic_Setting_Int
-		this.AddToolTip("IBM_OffLine_Timeout", "Controls the time allowed for the game to start and close. The start time is 10s times this value, and the initial close time is 2s times this value")
 		Gui, IBM_Home:Add, Text, xs+10 y+5 h18 0x200, Offline every:
 		Gui, IBM_Home:Add, Edit, +%editTextColour% w25 x+3 Number Limit3 vIBM_OffLine_Freq_Edit gIBM_OffLine_Freq_Edit
 		Gui, IBM_Home:Add, Text, x+5 h18 0x200, runs
@@ -908,8 +905,8 @@
 	}
 
 	UpdateGUISettings()
-    {
-        this.controlLock:=true ;Prevent control g-labels messing things up whilst populating. This is particularly important when one label processes multiple controls, as it can read values out of yet-to-be-populated controls and thus blank that setting
+	{
+		this.controlLock:=true ;Prevent control g-labels messing things up whilst populating. This is particularly important when one label processes multiple controls, as it can read values out of yet-to-be-populated controls and thus blank that setting
 
 		;BRIV MASTER TAB
 
@@ -974,7 +971,6 @@
 		GuiControl, IBM_Home:, IBM_OffLine_Blank_Stop, % g_IBM_Settings.IBM_OffLine_Blank_Stop
 		GuiControl, IBM_Home:, IBM_OffLine_Blank_Relay_Zones, % g_IBM_Settings.IBM_OffLine_Blank_Relay_Zones
 		IBM_Offline_Blank_EnableControls(g_IBM_Settings.IBM_OffLine_Blank,g_IBM_Settings.IBM_OffLine_Blank_Relay)
-		GuiControl, IBM_Home:, IBM_OffLine_Timeout, % g_IBM_Settings.IBM_OffLine_Timeout
 		GuiControl, IBM_Home:, IBM_Route_Offline_Restore_Window, % g_IBM_Settings.IBM_Route_Offline_Restore_Window
 		;Ellywick's Casino
 		GuiControl, IBM_Home:, IBM_Casino_Target_Base, % g_IBM_Settings.IBM_Casino_Target_Base
@@ -995,7 +991,7 @@
 		this.RefreshLevelRows()
 
 		this.controlLock:=false
-    }
+	}
 
 	UpdateChestSnatcherOptions() ;ChestSnatcher options in a separate function so that the window can be updated when opened to overwrite unaccepted changes
 	{
@@ -1365,9 +1361,9 @@
 		}
 	}
 	
-    AddToolTip(controlVariableName, tipMessage) ;Used to pre-add tooltips before the GUI is shown. Will not be displayed until ApplyTooltips() is called
-    {
-        if(g_MouseToolTips.ByName.HasKey(controlVariableName))
+	AddToolTip(controlVariableName, tipMessage) ;Used to pre-add tooltips before the GUI is shown. Will not be displayed until ApplyTooltips() is called
+	{
+		if(g_MouseToolTips.ByName.HasKey(controlVariableName))
 			g_MouseToolTips.ByName[controlVariableName].Tip:=tipMessage
 		else 
 		{
@@ -1375,7 +1371,7 @@
 			newTip.Tip:=tipMessage
 			g_MouseToolTips.ByName[controlVariableName]:=newTip
 		}
-    }
+	}
 
 	UpdateToolTip(controlVariableName, tipMessage) ;Used to update a tooltip once the GUI has been shown. Will add if needed
 	{
@@ -1406,12 +1402,12 @@
 		}
 	}
 
-    AddTab(Tabname)
+	AddTab(Tabname)
 	{
-        addedTabs:=Tabname . "|"
-        GuiControl,IBM_Home:,ModronTabControl,% addedTabs
-        g_TabList.=addedTabs
-    }
+		addedTabs:=Tabname . "|"
+		GuiControl,IBM_Home:,ModronTabControl,% addedTabs
+		g_TabList.=addedTabs
+	}
 	
 	GetThemeColourEntries()
 	{
@@ -1460,7 +1456,7 @@ IBM_Generic_Setting_Int() ;Generic g-label for non-hub settings that should be f
 	if (g_IriBrivMaster_GUI.controlLock)
 		return
 	GuiControlGet, value, , %A_GuiControl%
-    g_IBM_Settings[A_GuiControl]:=value+0
+	g_IBM_Settings[A_GuiControl]:=value+0
 }
 
 IBM_Generic_Setting_String() ;Generic g-label for non-hub settings that should be forced to String
@@ -1468,7 +1464,7 @@ IBM_Generic_Setting_String() ;Generic g-label for non-hub settings that should b
 	if (g_IriBrivMaster_GUI.controlLock)
 		return
 	GuiControlGet, value, , %A_GuiControl%
-    g_IBM_Settings[A_GuiControl]:=value . ""
+	g_IBM_Settings[A_GuiControl]:=value . ""
 }
 
 IBM_Generic_Hub_Setting_Int() ;Hub version
@@ -1476,7 +1472,7 @@ IBM_Generic_Hub_Setting_Int() ;Hub version
 	if (g_IriBrivMaster_GUI.controlLock)
 		return
 	GuiControlGet, value, , %A_GuiControl%
-    g_IBM_Settings.HUB[A_GuiControl]:=value+0
+	g_IBM_Settings.HUB[A_GuiControl]:=value+0
 }
 
 /*
@@ -1485,7 +1481,7 @@ IBM_Generic_Hub_Setting_String() ;Hub version - not currently in use as all stri
 	if (g_IriBrivMaster_GUI.controlLock)
 		return
 	GuiControlGet, value, , %A_GuiControl%
-    g_IBM_Settings.HUB[A_GuiControl]:=value . ""
+	g_IBM_Settings.HUB[A_GuiControl]:=value . ""
 }
 */
 
@@ -1530,7 +1526,7 @@ DoubleClickHandler()
 IBM_Game_Platform_ID() ;Translate the AltSubmit index to a platform ID
 {
 	GuiControlGet, value, , IBM_Game_Platform_ID
-    g_IBM_Settings.HUB["IBM_Game_Platform_ID"]:=g_IriBrivMaster.PlatformTable[value].ID
+	g_IBM_Settings.HUB["IBM_Game_Platform_ID"]:=g_IriBrivMaster.PlatformTable[value].ID
 }
 
 IBM_Theme_Manager_Load_Light()
@@ -1702,17 +1698,17 @@ IBM_LevelRow_Feats_Clear()
 
 IBM_MainButtons_Start()
 {
-    g_IriBrivMaster.Run_Clicked()
+	g_IriBrivMaster.Run_Clicked()
 }
 
 IBM_MainButtons_Stop()
 {
-    g_IriBrivMaster.Stop_Clicked()
+	g_IriBrivMaster.Stop_Clicked()
 }
 
 IBM_MainButtons_Connect()
 {
-    g_IriBrivMaster.Connect_Clicked()
+	g_IriBrivMaster.Connect_Clicked()
 }
 
 IBM_MainButtons_Reset()
@@ -2063,7 +2059,7 @@ IBM_LevelManager_Refresh() ;UI refresh button
 
 class IBM_Theme
 {
-    __new(themeSettings:="")
+	__new(themeSettings:="")
 	{
 		this.defaultFontSize:=8
 		if(themeSettings)
@@ -2076,41 +2072,41 @@ class IBM_Theme
 		this.Stock["Dark"]:={"DefaultText":"C49F78","WarningText":"F18500","SpecialText1":"8888FF","SpecialText2":"88FF88","TableText":"C49F78","EditText":"333333","TableBackground":"383B3B","WindowBackground":"383B3B","TrafficLightBad":"F00000","TrafficLightGood":"00F000","TrafficLightNeutral":"FFC000","DarkMode":true}
 	}
 	
-    UseThemeTextColour(guiName, textType:="DefaultText", weight:=400) ;Sets the colour/weight for subsequent text based on the theme
-    {
-        textColor:=Format("{:#x}", this.Theme[textType])
-        Gui, %guiName%:Font, % "c" . textColor . " w" . weight . " s" . this.defaultFontSize
-    }
+	UseThemeTextColour(guiName, textType:="DefaultText", weight:=400) ;Sets the colour/weight for subsequent text based on the theme
+	{
+		textColor:=Format("{:#x}", this.Theme[textType])
+		Gui, %guiName%:Font, % "c" . textColor . " w" . weight . " s" . this.defaultFontSize
+	}
 	
 	GetThemeTextColour(textType:="DefaultText") ;Returns the colour value, including the 'c' prefix, for a theme colour. Needed when changing text colour dynamically
-    {
-        return "c" . Format("{:#x}", this.Theme[textType])
-    }
+	{
+		return "c" . Format("{:#x}", this.Theme[textType])
+	}
 
 	GetThemeBackgroundColour()
-    {
-        return Format("{:#x}", this.Theme["WindowBackground"]) ;No 'c' prefix here
-    }
+	{
+		return Format("{:#x}", this.Theme["WindowBackground"]) ;No 'c' prefix here
+	}
 
 	GetThemeListViewBackgroundColour()
-    {
+	{
 		return Format("{:#x}", this.Theme["TableBackground"]) ;No 'c' prefix here
-    }
+	}
 
-    UseThemeTitleBar(guiName) ;Sets the window title bar to dark if theme is a dark theme. GUI must be shown before calling.
-    {
-        if(this.Theme.DarkMode)
-        {
-            if (A_OSVersion>="10.0.17763" AND SubStr(A_OSVersion, 1, 3)="10.")
-            {
-                attr:=19
-                if (A_OSVersion>="10.0.18985")
-                    attr:=20
-                Gui, %guiName%: +hwndGuiID
-                DllCall("dwmapi\DwmSetWindowAttribute", "ptr", GuiID, "int", attr, "int*", true, "int", 4)             
-            }
-        }
-    }
+	UseThemeTitleBar(guiName) ;Sets the window title bar to dark if theme is a dark theme. GUI must be shown before calling.
+	{
+		if(this.Theme.DarkMode)
+		{
+			if (A_OSVersion>="10.0.17763" AND SubStr(A_OSVersion, 1, 3)="10.")
+			{
+				attr:=19
+				if (A_OSVersion>="10.0.18985")
+					attr:=20
+				Gui, %guiName%: +hwndGuiID
+				DllCall("dwmapi\DwmSetWindowAttribute", "ptr", GuiID, "int", attr, "int*", true, "int", 4)             
+			}
+		}
+	}
 	
 	GetThemeHexString(colourName:="DefaultText") ;Returns the actual hex, without a c prefix or 0x prefix, e.g. pure red would give "FF0000"
 	{

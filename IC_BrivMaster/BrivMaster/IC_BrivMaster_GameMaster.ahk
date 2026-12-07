@@ -326,7 +326,7 @@ class IC_BrivMaster_GameMaster_Class ;A class for managing the game process
 			sendMessageString:="ahk_pid " . this.PID
 		else
 			sendMessageString:="ahk_exe " . g_IBM_Settings["IBM_Game_Exe"]
-		timeout:=g_IBM_Settings["IBM_Timeout_Static_Close"] ;Default is 5, so 10s
+		timeout:=g_IBM_Settings["IBM_Timeout_Static_Close"] ;Default is 10s
 		if WinExist(sendMessageString)
 			SendMessage, 0x112, 0xF060,,, %sendMessageString%,,,, %timeout% ; WinClose
 		saveCompleteTime:=-1 ;Unset
@@ -345,7 +345,7 @@ class IC_BrivMaster_GameMaster_Class ;A class for managing the game process
 				g_IBM.Logger.AddMessage("CloseIC() Standard Loop "  . (saveStatus==1 ? "Save" : "Reads Invalid") . " - saveCompleteTime=[" . saveCompleteTime . "] Timeout=[" . A_TickCount - StartTime . "/" . timeout . "]")
 				g_IBM.routeMaster.CheckRelayRelease()
 				StartTime:=A_TickCount ;Reset timeout after save, there's no longer a reason not to close the game by force in the following loop
-				timeout:=500*g_IBM_Settings["IBM_Timeout_Static_Close"] ;Default is 5, so 2.5s
+				timeout:=CEIL(0.5*g_IBM_Settings["IBM_Timeout_Static_Close"]) ;Default setting is 10s, so lower to 5s
 			}
 		}
 		timeout:=g_IBM_Settings["IBM_Timeout_Static_Close"] ;Reset to standard
